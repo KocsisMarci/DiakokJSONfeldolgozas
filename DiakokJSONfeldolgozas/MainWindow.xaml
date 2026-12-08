@@ -43,6 +43,6 @@
 
         </StackPanel>
 
-        <DataGrid x:Name="dataGrid" Grid.Column="1" SelectionChanged="modositas"></DataGrid>
+        <DataGrid x:Name="dataGrid" Grid.Column="1" SelectionChanged="valtva"></DataGrid>
     </Grid>
 </Window>
