@@ -126,7 +126,6 @@ namespace DiakokJSONfeldolgozas
 
             Diak diak = (Diak)dataGrid.SelectedItem;
 
-
             keresztnev.Text=diak.név.keresztnév;
             vezeteknev.Text=diak.név.vezetéknév;
 
