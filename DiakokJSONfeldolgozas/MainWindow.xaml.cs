@@ -22,16 +22,16 @@ namespace DiakokJSONfeldolgozas
           public String telefonszám { get; set; }
           public String emailcím { get; set; }
           public int zsebpénz { get; set; }
-          public String telefontípus { get; set; }
+          public String telefonTípus { get; set; }
 
 
-          public Diak(Nev név, string telefonszám, string emailcím, int zsebpénz, string telefontípus)
+          public Diak(Nev név, string telefonszám, string emailcím, int zsebpénz, string telefonTípus)
         {
             this.név = név;
             this.telefonszám = telefonszám;
             this.emailcím = emailcím;
             this.zsebpénz = zsebpénz;
-            this.telefontípus = telefontípus;
+            this.telefonTípus = telefonTípus;
         }
 
     };
@@ -81,7 +81,7 @@ namespace DiakokJSONfeldolgozas
             try
             {
                 Nev nev = new Nev(keresztnev.Text, vezeteknev.Text);
-                Diak ujDiak = new Diak(nev, telefonszam.Text, email.Text, int.Parse(zsebpenz.Text), telefontipus.Text);
+                Diak ujDiak = new Diak(nev, telefonszam.Text, email.Text, int.Parse(zsebpenz.Text), telefontipus.SelectedValue.ToString());
 
                 diakok.Add(ujDiak);
 
@@ -122,5 +122,29 @@ namespace DiakokJSONfeldolgozas
 
 
 
+        private void modositas(object sender, RoutedEventArgs e) {
+
+            Diak diak = (Diak)dataGrid.SelectedItem;
+
+
+            keresztnev.Text=diak.név.keresztnév;
+            vezeteknev.Text=diak.név.vezetéknév;
+
+            telefonszam.Text = diak.telefonszám.ToString();
+            email.Text = diak.emailcím.ToString();
+            zsebpenz.Text = diak.zsebpénz.ToString();
+            telefontipus.Text = diak.telefonTípus.ToString();
+
+            torles(sender, e);
+                hozzaadas(sender, e);
+
+            telefontipus.SelectedIndex = -1;
+           
+
+            jsonKiiras();
+            
+            }
+
+        }
+
     }
-}
