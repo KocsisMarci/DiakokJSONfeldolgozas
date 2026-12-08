@@ -42,6 +42,7 @@ namespace DiakokJSONfeldolgozas
 
         public string vezetéknév { get; set; }
 
+      
         public Nev(string keresztnév, string vezetéknév) {
             this.keresztnév = keresztnév;
             this.vezetéknév = vezetéknév;
@@ -62,7 +63,9 @@ namespace DiakokJSONfeldolgozas
         private void feldolgozas(object sender, RoutedEventArgs e) {
 
             string jsonfile = File.ReadAllText("diakok.json");
-            List<Diak> diakok = JsonSerializer.Deserialize<List<Diak>>(jsonfile);      
+            List<Diak> diakok = JsonSerializer.Deserialize<List<Diak>>(jsonfile);
+            dataGrid.ItemsSource = diakok;
+
         }
     }
 }

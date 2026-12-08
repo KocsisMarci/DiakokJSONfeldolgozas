@@ -18,7 +18,7 @@
             <Button Content="JSON File feldolgozása" Margin="5" Click="feldolgozas"></Button>
         </StackPanel>
 
-        <DataGrid Grid.Column="1">
+        <DataGrid x:Name="dataGrid" Grid.Column="1">
             
         </DataGrid>
     </Grid>
