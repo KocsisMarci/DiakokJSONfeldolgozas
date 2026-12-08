@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:DiakokJSONfeldolgozas"
         mc:Ignorable="d"
-        Title="Diákok" Height="450" Width="800">
+        Title="Diákok" Height="500" Width="800">
 
     
     <Grid>
@@ -38,6 +38,7 @@
                 <ComboBoxItem Content="egyéb"></ComboBoxItem>
             </ComboBox>
             <Button Click="hozzaadas" Content="Hozzáadás" Margin="5"></Button>
+            <Button Click="torles" Content="Törlés" Margin="5"></Button>
 
         </StackPanel>
 
