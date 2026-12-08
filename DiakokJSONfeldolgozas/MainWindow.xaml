@@ -15,7 +15,7 @@
         </Grid.ColumnDefinitions>
 
         <StackPanel Grid.Column="0">
-            <Button Content="JSON File feldolgozása" Margin="5"></Button>
+            <Button Content="JSON File feldolgozása" Margin="5" Click="feldolgozas"></Button>
         </StackPanel>
 
         <DataGrid Grid.Column="1">
