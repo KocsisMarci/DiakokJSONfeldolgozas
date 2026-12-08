@@ -10,6 +10,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.IO;
 using System.Text.Json;
+using System.Text.Encodings.Web;
 namespace DiakokJSONfeldolgozas
 {
 
@@ -47,6 +48,11 @@ namespace DiakokJSONfeldolgozas
             this.keresztnév = keresztnév;
             this.vezetéknév = vezetéknév;
         }
+
+        public override string ToString()
+        {
+            return vezetéknév + " " + keresztnév;
+        }
     };
 
 
@@ -59,12 +65,43 @@ namespace DiakokJSONfeldolgozas
         {
             InitializeComponent();
         }
+        List<Diak> diakok;
 
         private void feldolgozas(object sender, RoutedEventArgs e) {
 
             string jsonfile = File.ReadAllText("diakok.json");
-            List<Diak> diakok = JsonSerializer.Deserialize<List<Diak>>(jsonfile);
+            diakok = JsonSerializer.Deserialize<List<Diak>>(jsonfile);
+
             dataGrid.ItemsSource = diakok;
+
+        }
+
+        private void hozzaadas(object sender, RoutedEventArgs e) {
+
+            try
+            {
+                Nev nev = new Nev(keresztnev.Text, vezeteknev.Text);
+                Diak ujDiak = new Diak(nev, telefonszam.Text, email.Text, int.Parse(zsebpenz.Text),  telefontipus.Text);
+
+                diakok.Add(ujDiak);
+
+                dataGrid.ItemsSource=diakok;
+
+                var options = new JsonSerializerOptions { 
+                    WriteIndented=true,
+                    Encoder=JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+                };
+
+                string fajlba = JsonSerializer.Serialize<List<Diak>>(diakok);
+
+                File.WriteAllText("diakok.json", fajlba);
+            }
+
+            catch (Exception ex) {
+                MessageBox.Show(ex.Message, "Hiba", MessageBoxButton.OK, MessageBoxImage.Error);
+
+            }
+
 
         }
     }

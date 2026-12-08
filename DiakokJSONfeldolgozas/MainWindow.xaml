@@ -16,6 +16,29 @@
 
         <StackPanel Grid.Column="0">
             <Button Content="JSON File feldolgozása" Margin="5" Click="feldolgozas"></Button>
+            <Label Content="Keresztnév:"/>
+            <TextBox x:Name="keresztnev" Margin="5"></TextBox>
+
+            <Label Content="Vezetéknév:"/>
+            <TextBox x:Name="vezeteknev" Margin="5"></TextBox>
+
+            <Label Content="Telefonszám:"/>
+            <TextBox x:Name="telefonszam" Margin="5"></TextBox>
+
+            <Label Content="Email: "/>
+            <TextBox x:Name="email" Margin="5"></TextBox>
+
+            <Label Content="Zsebpénz: "/>
+            <TextBox x:Name="zsebpenz" Margin="5"></TextBox>
+
+            <Label Content="Telefontípus: "/>
+            <ComboBox x:Name="telefontipus" Margin="5">
+                <ComboBoxItem Content="IPhone"></ComboBoxItem>
+                <ComboBoxItem Content="Android"></ComboBoxItem>
+                <ComboBoxItem Content="egyéb"></ComboBoxItem>
+            </ComboBox>
+            <Button Click="hozzaadas" Content="Hozzáadás" Margin="5"></Button>
+
         </StackPanel>
 
         <DataGrid x:Name="dataGrid" Grid.Column="1">
